@@ -50,3 +50,24 @@ describe("browserCookieHeader", () => {
     ).toBe("d=xoxd-a%2Fb; d-s=1; ec=x");
   });
 });
+
+describe("SLACK_EXTRA_COOKIES", () => {
+  test("adds extra cookies to env browser auth", async () => {
+    const { getClientForWorkspace } = await import("../src/cli/context-client-resolver.ts");
+    const saved = { ...process.env };
+    process.env.SLACK_TOKEN = "xoxc-env";
+    process.env.SLACK_COOKIE_D = "xoxd-env";
+    process.env.SLACK_EXTRA_COOKIES = " d-s=1; ec=x ";
+    try {
+      const { auth } = await getClientForWorkspace("https://acme.slack.com");
+      expect(auth).toEqual({
+        auth_type: "browser",
+        xoxc_token: "xoxc-env",
+        xoxd_cookie: "xoxd-env",
+        extra_cookies: "d-s=1; ec=x",
+      });
+    } finally {
+      process.env = saved;
+    }
+  });
+});

@@ -35,7 +35,13 @@ function pickAuthFromEnv(): SlackAuth | null {
     if (!cookie) {
       throw new Error("SLACK_TOKEN looks like xoxc- but SLACK_COOKIE_D is missing");
     }
-    return { auth_type: "browser", xoxc_token: token, xoxd_cookie: cookie };
+    const extra = process.env.SLACK_EXTRA_COOKIES?.trim();
+    return {
+      auth_type: "browser",
+      xoxc_token: token,
+      xoxd_cookie: cookie,
+      ...(extra ? { extra_cookies: extra } : {}),
+    };
   }
   return { auth_type: "standard", token };
 }

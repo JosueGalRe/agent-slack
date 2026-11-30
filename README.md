@@ -144,6 +144,7 @@ Alternatively, set env vars:
 ```bash
 export SLACK_TOKEN="xoxc-..."      # browser token
 export SLACK_COOKIE_D="xoxd-..."   # cookie d
+export SLACK_EXTRA_COOKIES="d-s=...; ec=..."  # optional: other browser cookies some Enterprise Grid orgs require
 agent-slack auth test
 ```
 

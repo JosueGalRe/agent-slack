@@ -3,7 +3,12 @@ import { getUserAgent } from "../lib/version.ts";
 
 export type SlackAuth =
   | { auth_type: "standard"; token: string }
-  | { auth_type: "browser"; xoxc_token: string; xoxd_cookie: string };
+  | { auth_type: "browser"; xoxc_token: string; xoxd_cookie: string; extra_cookies?: string };
+
+export function browserCookieHeader(auth: Extract<SlackAuth, { auth_type: "browser" }>): string {
+  const d = `d=${encodeURIComponent(auth.xoxd_cookie)}`;
+  return auth.extra_cookies ? `${d}; ${auth.extra_cookies}` : d;
+}
 
 const DEFAULT_SLACK_API_TIMEOUT_MS = 20_000;
 const DEFAULT_SLACK_RATE_LIMIT_MAX_WAIT_MS = 0;
@@ -133,7 +138,7 @@ export class SlackApiClient {
       response = await fetch(url, {
         method: "POST",
         headers: {
-          Cookie: `d=${encodeURIComponent(input.auth.xoxd_cookie)}`,
+          Cookie: browserCookieHeader(input.auth),
           Origin: "https://app.slack.com",
           "User-Agent": getUserAgent(),
         },
@@ -222,7 +227,7 @@ export class SlackApiClient {
       response = await fetch(url, {
         method: "POST",
         headers: {
-          Cookie: `d=${encodeURIComponent(input.auth.xoxd_cookie)}`,
+          Cookie: browserCookieHeader(input.auth),
           "Content-Type": "application/x-www-form-urlencoded",
           Origin: "https://app.slack.com",
           "User-Agent": getUserAgent(),

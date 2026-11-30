@@ -1,4 +1,4 @@
-import type { SlackApiClient, SlackAuth } from "./client.ts";
+import { browserCookieHeader, type SlackApiClient, type SlackAuth } from "./client.ts";
 import { downloadSlackFile } from "./files.ts";
 import { htmlToMarkdown } from "./html-to-md.ts";
 import { ensureDownloadsDir } from "../lib/tmp-paths.ts";
@@ -270,7 +270,7 @@ export async function fetchCanvasMarkdown(
       headers.Authorization = `Bearer ${input.auth.token}`;
     } else {
       headers.Authorization = `Bearer ${input.auth.xoxc_token}`;
-      headers.Cookie = `d=${encodeURIComponent(input.auth.xoxd_cookie)}`;
+      headers.Cookie = browserCookieHeader(input.auth);
       headers.Referer = "https://app.slack.com/";
       headers["User-Agent"] = getUserAgent();
     }

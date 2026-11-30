@@ -182,9 +182,13 @@ export function registerAuthCommand(input: { program: Command; ctx: CliContext }
             auth_type: "browser",
             xoxc_token: parsed.xoxc_token,
             xoxd_cookie: parsed.xoxd_cookie,
+            extra_cookies: parsed.extra_cookies,
           },
         });
-        console.log(`Imported tokens for ${input.ctx.normalizeUrl(parsed.workspace_url)}.`);
+        const extraCount = parsed.extra_cookies?.split(";").length ?? 0;
+        console.log(
+          `Imported tokens for ${input.ctx.normalizeUrl(parsed.workspace_url)}${extraCount ? ` (+${extraCount} extra cookies)` : ""}.`,
+        );
       } catch (err: unknown) {
         console.error(input.ctx.errorMessage(err));
         process.exitCode = 1;

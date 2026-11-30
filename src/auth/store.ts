@@ -33,7 +33,7 @@ export async function loadCredentials(): Promise<Credentials> {
       return {
         ...w,
         auth: {
-          auth_type: "browser" as const,
+          ...w.auth,
           xoxc_token: xoxc ?? w.auth.xoxc_token,
           xoxd_cookie: xoxd ?? w.auth.xoxd_cookie,
         },

@@ -9,6 +9,7 @@ export const WorkspaceAuthSchema = z.union([
     auth_type: z.literal("browser"),
     xoxc_token: z.string().min(1),
     xoxd_cookie: z.string().min(1),
+    extra_cookies: z.string().optional(),
   }),
 ]);
 

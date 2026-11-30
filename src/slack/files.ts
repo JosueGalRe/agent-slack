@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
-import type { SlackAuth } from "./client.ts";
+import { browserCookieHeader, type SlackAuth } from "./client.ts";
 import { existsSync } from "node:fs";
 import { getUserAgent } from "../lib/version.ts";
 
@@ -40,7 +40,7 @@ export async function downloadSlackFile(input: {
     headers.Authorization = `Bearer ${auth.token}`;
   } else {
     headers.Authorization = `Bearer ${auth.xoxc_token}`;
-    headers.Cookie = `d=${encodeURIComponent(auth.xoxd_cookie)}`;
+    headers.Cookie = browserCookieHeader(auth);
     headers.Referer = "https://app.slack.com/";
     headers["User-Agent"] = getUserAgent();
   }
